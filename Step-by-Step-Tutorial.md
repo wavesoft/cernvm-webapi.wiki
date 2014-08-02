@@ -254,7 +254,7 @@ Let's add an iframe in our HTML document:
 
 ```html
         <br />
-        <iframe id="frame" src="" frameborder="0" style="width: 100%; height: 400px; border: solid 1px #ddd;">
+        <iframe id="frame" src="http://www.google.com" frameborder="0" style="width: 100%; height: 400px; border: solid 1px #ddd; display: none;"></iframe>
 ```
 
 And now let's handle the `apiStateChanged` event:
@@ -269,4 +269,57 @@ And now let's handle the `apiStateChanged` event:
                         $("#frame").hide();
                     }
                 });
+
+```
+
+## Step 9 - Showing some progress to the user
+
+As you may have noticed by now, there are various tasks performed in the background, that you are not aware of. It's generally a good idea not to let the users wait in a blank screen, but rather show some progress. The CernVM WebAPI plugin fires four kinds of events for displaying progress: `started`, `progress`, `completed`, `failed`.
+
+Let's start by adding a very elementary progress screen:
+
+```html
+        <div id="progress" style="background-color: rgba(0,0,0,0.4); position: absolute; left: 0; right: 0; top: 0; bottom: 0; text-align: center; padding-top: 200px; color: #FFF">
+            Initializing
+        </div>
+```
+
+Handle progress events:
+
+```javascript
+                // Handle progress messages
+                session.addEventListener('started', function(message) {
+                    $("#progress").text(message);
+                    $("#progress").show();
+                });
+                session.addEventListener('progress', function(message, progress) {
+                    $("#progress").text(message + " ["+Math.round(progress * 100)+"%]");
+                });
+                session.addEventListener('completed', function(message) {
+                    $("#progress").hide();
+                });
+                session.addEventListener('failed', function(message) {
+                    $("#progress").hide();
+                    alert("Error: "+message);
+                });
+```
+
+Keep in mind that such progress messages are also fired by the `api` instance, so let's handle them too:
+
+```javascript
+            // Handle progress messages
+            api.addEventListener('started', function(message) {
+                $("#progress").text(message);
+                $("#progress").show();
+            });
+            api.addEventListener('progress', function(message, progress) {
+                $("#progress").text(message + " ["+Math.round(progress * 100)+"%]");
+            });
+            api.addEventListener('completed', function(message) {
+                $("#progress").hide();
+            });
+            api.addEventListener('failed', function(message) {
+                $("#progress").hide();
+                alert("Error: "+message);
+            });
 ```
