@@ -141,9 +141,9 @@ The following methods are exposed under the **CVM.WebAPIPlugin** class:
 
 </table>
 
-## Session Events
+## Plugin Events
 
-The following events are fired from the **CVM.WebAPISession** class:
+The following events are fired from the **CVM.WebAPIPlugin** class:
 
 <table>
    <tr>
@@ -299,6 +299,114 @@ The following methods are exposed under the **CVM.WebAPISession** class:
    <tr>
       <td colspan="2">
       <p>Close the session by removing it's hypervisor reflection. This action performs a complete cleanup in the session but keeps the configuration.</p>
+      </td>
+   </tr>
+</table>
+
+## Session Events
+
+The following events are fired from the **CVM.WebAPISession** class:
+
+<table>
+   <tr>
+      <th align="left"><a href="CVMWebAPI.js-Reference#started">started</a></th>
+      <td align="left">
+         ( 
+            String <strong>progressMessage</strong>
+         )
+      </td>
+   </tr>
+   <tr>
+      <td colspan="2">
+      <p>This event is fired when a lengthy process is about to start.</p>
+      </td>
+   </tr>
+
+   <tr>
+      <th align="left"><a href="CVMWebAPI.js-Reference#completed">completed</a></th>
+      <td align="left">
+         ( 
+            String <strong>progressMessage</strong>
+         )
+      </td>
+   </tr>
+   <tr>
+      <td colspan="2">
+      <p>This event is fired when a lengthy process has completed.</p>
+      </td>
+   </tr>
+
+   <tr>
+      <th align="left"><a href="CVMWebAPI.js-Reference#progress">progress</a></th>
+      <td align="left">
+         ( 
+            String <strong>progressMessage</strong>,
+            float <strong>progressPosition</strong>
+         )
+      </td>
+   </tr>
+   <tr>
+      <td colspan="2">
+      <p>This event is fired when during a lengthy process. The first argument is the name of the task being performed. The second one is a number between 0.0 (not started) and 1.0 (completed).</p>
+      </td>
+   </tr>
+
+   <tr>
+      <th align="left"><a href="CVMWebAPI.js-Reference#error">error</a></th>
+      <td align="left">
+         ( 
+            String <strong>errorMessage</strong>
+         )
+      </td>
+   </tr>
+   <tr>
+      <td colspan="2">
+      <p>This event is fired when an error occurs.</p>
+      </td>
+   </tr>
+
+   <tr>
+      <th align="left"><a href="CVMWebAPI.js-Reference#stateChanged">stateChanged</a></th>
+      <td align="left">
+         ( 
+            int <strong>stateCode</strong>
+         )
+      </td>
+   </tr>
+   <tr>
+      <td colspan="2">
+      <p>This event is fired when the virtual machine changes state (ex. powered off, started, paused).</p>
+      </td>
+   </tr>
+
+   <tr>
+      <th align="left"><a href="CVMWebAPI.js-Reference#resolutionChanged">resolutionChanged</a></th>
+      <td align="left">
+         ( 
+            int <strong>width</strong>,
+            int <strong>height</strong>,
+            int <strong>colorDepth</strong>
+         )
+      </td>
+   </tr>
+   <tr>
+      <td colspan="2">
+      <p>This event is fired when the virtual machine changes it's screen resolution. This event is useful when you implement your own RDP window and you want to resize it dynamically.</p>
+      </td>
+   </tr>
+
+   <tr>
+      <th align="left"><a href="CVMWebAPI.js-Reference#apiStateChanged">apiStateChanged</a></th>
+      <td align="left">
+         ( 
+            bool <strong>isAPIAvailable</strong>,
+            String <strong>apiURL</strong>
+         )
+      </td>
+   </tr>
+   <tr>
+      <td colspan="2">
+      <p>This event is fired when the designated API port becomes available or unavailable. The second parameter is the URL the javascript library should contact.</p>
       </td>
    </tr>
 
