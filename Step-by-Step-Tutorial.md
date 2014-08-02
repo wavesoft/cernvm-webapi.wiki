@@ -23,7 +23,7 @@ Or on Mac OSX / Linux:
 2. Type sudo nano /etc/hosts
 3. When done, press `CTRL+X`, `Y` and `ENTER` to save
 
-## Step 2 - Writing a VMCP Responder
+## Step 2 - Writing a VMCP Server
 
 The next step will be to write a small server which is going to provide our VMCP replies. The easiest way of getting started is to install the Flask python microframework. In addition we are going to need some cryptographic libraries. Assuming that you have pip installed in your system, use the following to install both of them:
 
@@ -80,3 +80,14 @@ Let's modify the return function to sign the data first:
 ```
 
 Our VMCP endpoint is now ready! You can test your setup by starting your server and making sure you don't get any errors when you visit http://test.local:5000/vmcp?cvm_salt=an1s4lt URL.
+
+## Step 3 - Interfacing with the plug-in
+
+Now that we have our VMCP Server we are going to interface with the CernVM WebAPI application. From this point onwards, we are going to create web pages and we can benefit from the fact that we already have a flash server available in our set-up. Flask can serve static files, therefore we can create a directory called `static` next to vmcp-server.py. So far you should have the following directory structure:
+
+```
+ +-- private.pem
+ +-- vmcp-server.py
+ +-- static/
+```
+
