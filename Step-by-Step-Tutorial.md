@@ -323,3 +323,62 @@ Keep in mind that such progress messages are also fired by the `api` instance, s
                 alert("Error: "+message);
             });
 ```
+
+## Step 10 - Contextualizing the CernVM VM
+
+CernVM Virtual Machines provide a mechanism called <em>contextualization</em> which is responsible for configuring an abstract virtual machine into a custom Virtual Machine.
+
+CernVM WebAPI simplifies the contextualization process by allowing the user to specify a contextualization string through VMCP. If you remember from the second step, there was a 'userData' property in the configuration dict:
+
+```python
+        'userData' : "[amiconfig]\nplugins=cernvm\n[cernvm]\nusers=user:users:user\n",
+```
+
+The syntax of the userData could be either a cloud-init script or a [CernVM Contextualization Script](http://cernvm.cern.ch/portal/contextualisation). In our example we are just creating a user account, but it's very easy to start for example HTTPD at boot time:
+
+```python
+    # Separate contextualization data, so it's easier to edit
+    userData = """
+    [amiconfig]
+    plugins=cernvm
+
+    [cernvm]
+    users=user:users:user
+    services=httpd
+    """
+```
+
+And don't forget to change the config dictionary:
+
+```javascript
+        'userData' : userData
+```
+
+If you are working with contextualization you are quickly going to realise that it's not possible to modify the  contextualization configuration. That's done intentionally in order to prohibit unauthorised modifications to the VM after it's booted. However it's still possible to have dynamic parts of your user-data script using <strong>userData Templates</strong>.
+
+A template is a string with macros. Each macro has the following syntax: `${parameters}` or with an optional default value like this: `${parameters:default}`. The values for these macros can be specified from inside the javascript using the `.start({ ... })`. 
+
+For a complete reference have a look at [userData Templates](VMCP-Reference#userdata-templates). 
+
+Let's have a play by making the user password configurable:
+
+```python
+    # Separate contextualization data, so it's easier to edit
+    userData = """
+    [amiconfig]
+    plugins=cernvm
+
+    [cernvm]
+    users=user:users:${user_password}
+    services=httpd
+    """
+```
+
+And then change your `.start()` function in javascript:
+
+```javascript
+                var password = window.prompt("Default password for 'user' account:");
+                $("#start").click(function(e){ session.start({ 'user_password': password }); });
+```
+
+Questions?
