@@ -62,7 +62,8 @@ def vmcp_sign():
         'userData' : "[amiconfig]\nplugins=cernvm\n[cernvm]\nusers=user:users:user\n",
         'ram' : 128,
         'cpus' : 1,
-        'disk' : 1024
+        'disk' : 1024,
+        'flags': 0x31
     }
 
     # Return the JSON-Encoded data
@@ -197,3 +198,28 @@ And let's write a function using the state constants from the [Appendix](Appendi
                 ][state];
             }
 ```
+
+And modify the previous event handler to update the HTML element:
+
+```javascript
+                // Listen for state changes
+                session.addEventListener('stateChanged', function(state) {
+                    $("#state-name").text( stateName(state) );
+                });
+```
+
+## Step 7 - Controlling the session
+
+One of the most useful features you probably want to do with your virtual machine is to start it! Or perhaps to stop it? ... any way, we are going to need some buttons for that. So let's update our HTML:
+
+```html
+        <div>
+            <button id="start">Start</button>
+            <button id="stop">Stop</button>
+            <button id="pause">Pause</button>
+            <button id="resume">Resume</button>
+            <button id="destroy">Destroy</button>
+        </div>
+````
+
+And let's put our handlers:
