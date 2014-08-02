@@ -48,24 +48,25 @@ The following methods are exposed under the **CVM** namespace.
       <td align="left">
          ( 
             function( <em>pluginInstance</em> ) <strong>successCallback</strong>,
-            function( <em>message, code</em> ) <strong>failureCallback</strong>
+            function( <em>message, code</em> ) <strong>failureCallback</strong> (Optional)
          )
       </td>
    </tr>
    <tr>
       <td colspan="2">
-         Initialise application and connect to it. 
+         Initialise CernVM WebAPI application and connect to it. 
 
          This function performs a lot of heavy-lifting for the user. In detail, it tries to perform the following tasks in sequence:
-         
-      </td>
-   </tr>
-   <tr>
-      <th align="left">void <a href="CVMWebAPI.js-Reference#startcvmwebapi">startCVMWebAPI</a></th>
-      <td align="left">
-         ( 
-            function( <em>sessionInstance</em> ) <strong>successCallback</strong>
-         )
+
+<ol>
+<li>Try to contact CernVM WebAPI Through it's websocket.</li>
+<li>Try to launch it through `cernvm-webapi:` url handler.</li>
+<li>If nothing happens a timeout occurs and the user is prompted to install the plug-in.</li>
+<li>The library will keep polling until a connection becomes available.</li>
+<li>Send handshake to the application and initiate context.</li>
+<li>Call back to the user.</li>
+</ol>
+
       </td>
    </tr>
 </table>
@@ -84,15 +85,30 @@ The following methods are exposed under the **CVM.WebAPIPlugin** class:
 
    </tr>
    <tr>
+      <td colspan="2">
+      Shut down the CernVM WebAPI Process.
+
+      This function is available only when you are interfacing the plug-in from a privileged domain (handshake with an authorization token). 
+      </td>
+   </tr>
+
+   <tr>
       <th align="left">void <a href="CVMWebAPI.js-Reference#requestsession">requestSession</a></th>
       <td align="left">
          ( 
             string <strong>configURL</strong>,
-            function( ) <strong>successCallback</strong>,
+            function( <em>session</em> ) <strong>successCallback</strong>,
             function( <em>message, code</em> ) <strong>failureCallback</strong>
          )
       </td>
    </tr>
+   <tr>
+      <td colspan="2">
+      <p>request a new (or resume an existing) session. The library will take care of prompting the user accordingly and when a session is open it will fire the successCallback function.</p>
+      </td>
+   </tr>
+
+
    <tr>
       <th align="left">void <a href="CVMWebAPI.js-Reference#addeventlistener">addEventListener</a></th>
       <td align="left">
@@ -103,6 +119,13 @@ The following methods are exposed under the **CVM.WebAPIPlugin** class:
       </td>
    </tr>
    <tr>
+      <td colspan="2">
+      <p>Register a function that will be called when the given event is fired.</p>
+      </td>
+   </tr>
+
+
+   <tr>
       <th align="left">void <a href="CVMWebAPI.js-Reference#removeeventlistener">removeEventListener</a></th>
       <td align="left">
          ( 
@@ -111,6 +134,12 @@ The following methods are exposed under the **CVM.WebAPIPlugin** class:
          )
       </td>
    </tr>
+   <tr>
+      <td colspan="2">
+      <p>Unregister an event handler previously registered with the addEventListener function.</p>
+      </td>
+   </tr>
+
 </table>
 
 ## Session Methods
@@ -122,65 +151,96 @@ The following methods are exposed under the **CVM.WebAPISession** class:
       <th align="left">bool <a href="CVMWebAPI.js-Reference#start">start</a></th>
       <td align="left">
          ( 
-            Object <strong>macroValues</strong> = { },
-            function( ) <strong>successCallback</strong> = <font color="#F06">undef</font>,
-            function( <em>message, code</em> ) <strong>failureCallback</strong> = <font color="#F06">undef</font>
+            Object <strong>macroValues</strong> = { }
          )
       </td>
    </tr>
+   <tr>
+      <td colspan="2">
+      <p>Boot the virtual machine if it's powered off, or resume it if it's pasued or hibernated. The <em>macroValues</em> parameter is a javascript object which contains the names and the values of the possible template variables that exist in the userData script. Consult the <a href="VMCP-Reference#configuration-parameters">VMCP Reference</a> for more details.</p>
+      </td>
+   </tr>
+
    <tr>
       <th align="left">bool <a href="CVMWebAPI.js-Reference#stop">stop</a></th>
       <td align="left">
          ( 
-            function( ) <strong>successCallback</strong> = <font color="#F06">undef</font>,
-            function( <em>message, code</em> ) <strong>failureCallback</strong> = <font color="#F06">undef</font>
          )
       </td>
    </tr>
+   <tr>
+      <td colspan="2">
+      <p>Stop the Virtual Machine.</p>
+      </td>
+   </tr>
+
+
    <tr>
       <th align="left">bool <a href="CVMWebAPI.js-Reference#pause">pause</a></th>
       <td align="left">
          ( 
-            function( ) <strong>successCallback</strong> = <font color="#F06">undef</font>,
-            function( <em>message, code</em> ) <strong>failureCallback</strong> = <font color="#F06">undef</font>
          )
       </td>
    </tr>
+   <tr>
+      <td colspan="2">
+      <p>Pause the Virtual Machine.</p>
+      </td>
+   </tr>
+
    <tr>
       <th align="left">bool <a href="CVMWebAPI.js-Reference#resume">resume</a></th>
       <td align="left">
          ( 
-            function( ) <strong>successCallback</strong> = <font color="#F06">undef</font>,
-            function( <em>message, code</em> ) <strong>failureCallback</strong> = <font color="#F06">undef</font>
          )
       </td>
    </tr>
+   <tr>
+      <td colspan="2">
+      <p>Resume the Virtual Machine.</p>
+      </td>
+   </tr>
+
    <tr>
       <th align="left">bool <a href="CVMWebAPI.js-Reference#hibernate">hibernate</a></th>
       <td align="left">
          ( 
-            function( ) <strong>successCallback</strong> = <font color="#F06">undef</font>,
-            function( <em>message, code</em> ) <strong>failureCallback</strong> = <font color="#F06">undef</font>
          )
       </td>
    </tr>
+   <tr>
+      <td colspan="2">
+      <p>Save the Virtual Machine on disk.</p>
+      </td>
+   </tr>
+
    <tr>
       <th align="left">bool <a href="CVMWebAPI.js-Reference#reset">reset</a></th>
       <td align="left">
          ( 
-            function( ) <strong>successCallback</strong> = <font color="#F06">undef</font>,
-            function( <em>message, code</em> ) <strong>failureCallback</strong> = <font color="#F06">undef</font>
          )
       </td>
    </tr>
    <tr>
+      <td colspan="2">
+      <p>Issue a forced reboot to the Virtual Machine.</p>
+      </td>
+   </tr>
+
+   <tr>
       <th align="left">bool <a href="CVMWebAPI.js-Reference#close">close</a></th>
       <td align="left">
          ( 
-            function( ) <strong>completedCallback</strong> = <font color="#F06">undef</font>
          )
       </td>
    </tr>
+   <tr>
+      <td colspan="2">
+      <p>Close the session by removing it's hypervisor reflection. This action performs a complete cleanup in the session but keeps the configuration.</p>
+      </td>
+   </tr>
+
+
 </table>
 
 ## Session Properties
@@ -221,6 +281,11 @@ The following properties are exposed under the **CVM.WebAPISession** class:
    <tr>
       <td align="left"><em>(read-only)</em></td>
       <td align="left">string</td>
+      <th align="left"><a href="CVMWebAPI.js-Reference#version">flavor</a></th>
+   </tr>
+   <tr>
+      <td align="left"><em>(read-only)</em></td>
+      <td align="left">string</td>
       <th align="left"><a href="CVMWebAPI.js-Reference#diskURL">diskURL</a></th>
    </tr>
    <tr>
@@ -242,26 +307,6 @@ The following properties are exposed under the **CVM.WebAPISession** class:
       <td align="left"><em>(writable)</em></td>
       <td align="left">int</td>
       <th align="left"><a href="CVMWebAPI.js-Reference#executionCap">executionCap</a></th>
-   </tr>
-   <tr>
-      <td align="left"><em>(writable)</em></td>
-      <td align="left">bool</td>
-      <th align="left"><a href="CVMWebAPI.js-Reference#daemonControlled">daemonControlled</a></th>
-   </tr>
-   <tr>
-      <td align="left"><em>(writable)</em></td>
-      <td align="left">int</td>
-      <th align="left"><a href="CVMWebAPI.js-Reference#daemonMinCap">daemonMinCap</a></th>
-   </tr>
-   <tr>
-      <td align="left"><em>(writable)</em></td>
-      <td align="left">int</td>
-      <th align="left"><a href="CVMWebAPI.js-Reference#daemonMaxCap">daemonMaxCap</a></th>
-   </tr>
-   <tr>
-      <td align="left"><em>(writable)</em></td>
-      <td align="left">DaemonFlags</td>
-      <th align="left"><a href="CVMWebAPI.js-Reference#daemonFlags">daemonFlags</a></th>
    </tr>
 
 </table>
