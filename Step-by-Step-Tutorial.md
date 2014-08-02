@@ -163,6 +163,37 @@ During steps 1 and 2, we created a VMCP server for this purpose. Let's use it no
             });
 ```
 
-## Step 6 - Controlling the session
+## Step 6 - Checking the session
 
-Now that we got the session, we can control it. 
+As you have probably noticed by now we haven't yet mentioned anything about starting or stopping the session. That's because the `requestSession` just grants access to the session, while the session itself might be in any state. 
+
+The session object fires various events regarding the session state. One of the most useful is the `stateChanged` event. Let's place a listener for it:
+
+```javascript
+                // Listen for state changes
+                session.addEventListener('stateChanged', function(state) {
+                    alert('Session in state # '+state);
+                });
+```
+
+Alert messages are not very useful, so let's add some HTML in our `<body>`:
+
+```html
+        <div>Session is in <strong id="state-name">Unknown</strong> state</div>
+```
+
+And let's write a function using the state constants from the [Appendix](Appendix#session-state-codes) that translates them into human-readable names:
+
+```javascript
+            // Get the state name
+            function stateName(state) {
+                return [
+                    "Missing",
+                    "Available",
+                    "Power Off",
+                    "Saved",
+                    "Paused",
+                    "Running",
+                ][state];
+            }
+```
