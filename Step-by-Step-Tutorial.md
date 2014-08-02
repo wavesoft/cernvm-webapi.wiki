@@ -152,8 +152,17 @@ When a session is created, is 'locked' with it's secret key and cannot be access
 
 For security purposes, only certified domains can launch VMs in a the user's computer. In order to validate the identify of each domain, a private key is allocated to them. The CernVM WebAPI application will check the domain the website is running in and will ask the designated VMCP endpoint for the configuration information. The response must be signed with the private key of that domain, otherwise the request is considered invalid.
 
-During steps 1 and 2, we created a VMCP server for this purpose. Let's use it now to request a session:
+During steps 1 and 2, we created a VMCP server for this purpose. Let's use it now to request a session, using the `api` instance we got on the previous step:
 
 ```javascript
+            // Request a session through our VMC endpoint
+            api.requestSession('http://test.local:5000/vmcp', function(session) {
 
+                alert('Got session!');
+
+            });
 ```
+
+## Step 6 - Controlling the session
+
+Now that we got the session, we can control it. 
