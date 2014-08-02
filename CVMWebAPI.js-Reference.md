@@ -254,59 +254,132 @@ The following properties are exposed under the **CVM.WebAPISession** class:
       <th align="left"><a href="CVMWebAPI.js-Reference#state">state</a></th>
    </tr>
    <tr>
+      <td colspan="3">
+      <p>The current (numeric) state of the session.</p>
+      </td>
+   </tr>
+
+   <tr>
       <td align="left"><em>(read-only)</em></td>
       <td align="left">string</td>
       <th align="left"><a href="CVMWebAPI.js-Reference#stateName">stateName</a></th>
    </tr>
+   <tr>
+      <td colspan="3">
+      <p>The current human-readable state of the session.</p>
+      </td>
+   </tr>
+
+
    <tr>
       <td align="left"><em>(read-only)</em></td>
       <td align="left">string</td>
       <th align="left"><a href="CVMWebAPI.js-Reference#ip">ip</a></th>
    </tr>
    <tr>
+      <td colspan="3">
+      <p>The IP address of the running VM.</p>
+      </td>
+   </tr>
+
+   <tr>
       <td align="left"><em>(read-only)</em></td>
       <td align="left">int</td>
       <th align="left"><a href="CVMWebAPI.js-Reference#ram">ram</a></th>
    </tr>
+   <tr>
+      <td colspan="3">
+      <p>The ammount of RAM allocated to the VM.</p>
+      </td>
+   </tr>
+
+
    <tr>
       <td align="left"><em>(read-only)</em></td>
       <td align="left">int</td>
       <th align="left"><a href="CVMWebAPI.js-Reference#disk">disk</a></th>
    </tr>
    <tr>
+      <td colspan="3">
+      <p>The amount of disk allocated to he new VM.</p>
+      </td>
+   </tr>
+
+   <tr>
       <td align="left"><em>(read-only)</em></td>
       <td align="left">string</td>
       <th align="left"><a href="CVMWebAPI.js-Reference#version">version</a></th>
    </tr>
+   <tr>
+      <td colspan="3">
+      <p>The CernVM version used in this session.</p>
+      </td>
+   </tr>
+
    <tr>
       <td align="left"><em>(read-only)</em></td>
       <td align="left">string</td>
       <th align="left"><a href="CVMWebAPI.js-Reference#version">flavor</a></th>
    </tr>
    <tr>
+      <td colspan="3">
+      <p>The CernVM Flavor used in this session.</p>
+      </td>
+   </tr>
+
+   <tr>
       <td align="left"><em>(read-only)</em></td>
       <td align="left">string</td>
       <th align="left"><a href="CVMWebAPI.js-Reference#diskURL">diskURL</a></th>
    </tr>
+   <tr>
+      <td colspan="3">
+      <p>The disk URL of the manually-specified disk used by the webapi.</p>
+      </td>
+   </tr>
+
    <tr>
       <td align="left"><em>(read-only)</em></td>
       <td align="left">string</td>
       <th align="left"><a href="CVMWebAPI.js-Reference#apiURL">apiURL</a></th>
    </tr>
    <tr>
+      <td colspan="3">
+      <p>The API URL to contact in order to interface with the Virtual Machine.</p>
+      </td>
+   </tr>
+
+   <tr>
       <td align="left"><em>(read-only)</em></td>
       <td align="left">string</td>
       <th align="left"><a href="CVMWebAPI.js-Reference#rdpURL">rdpURL</a></th>
    </tr>
+   <tr>
+      <td colspan="3">
+      <p>The RDP url to contact in order to display the VM screen.</p>
+      </td>
+   </tr>
+
    <tr>
       <td align="left"><em>(writable)</em></td>
       <td align="left">SessionFlags</td>
       <th align="left"><a href="CVMWebAPI.js-Reference#flags">flags</a></th>
    </tr>
    <tr>
+      <td colspan="3">
+      <p>The flags .</p>
+      </td>
+   </tr>
+
+   <tr>
       <td align="left"><em>(writable)</em></td>
       <td align="left">int</td>
       <th align="left"><a href="CVMWebAPI.js-Reference#executionCap">executionCap</a></th>
+   </tr>
+   <tr>
+      <td colspan="3">
+      <p>The execution cap to set to the new (or running) session. This value is expressed in percentage.</p>
+      </td>
    </tr>
 
 </table>
