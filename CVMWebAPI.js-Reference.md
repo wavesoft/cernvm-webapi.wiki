@@ -82,7 +82,6 @@ The following methods are exposed under the **CVM.WebAPIPlugin** class:
          ( 
          )
       </td>
-
    </tr>
    <tr>
       <td colspan="2">
@@ -140,6 +139,69 @@ The following methods are exposed under the **CVM.WebAPIPlugin** class:
       </td>
    </tr>
 
+</table>
+
+## Session Events
+
+The following events are fired from the **CVM.WebAPISession** class:
+
+<table>
+   <tr>
+      <th align="left"><a href="CVMWebAPI.js-Reference#started">started</a></th>
+      <td align="left">
+         ( 
+            String <strong>progressMessage</strong>
+         )
+      </td>
+   </tr>
+   <tr>
+      <td colspan="2">
+      <p>This event is fired when a lengthy process is about to start.</p>
+      </td>
+   </tr>
+
+   <tr>
+      <th align="left"><a href="CVMWebAPI.js-Reference#completed">completed</a></th>
+      <td align="left">
+         ( 
+            String <strong>progressMessage</strong>
+         )
+      </td>
+   </tr>
+   <tr>
+      <td colspan="2">
+      <p>This event is fired when a lengthy process has completed.</p>
+      </td>
+   </tr>
+
+   <tr>
+      <th align="left"><a href="CVMWebAPI.js-Reference#progress">progress</a></th>
+      <td align="left">
+         ( 
+            String <strong>progressMessage</strong>,
+            float <strong>progressPosition</strong>
+         )
+      </td>
+   </tr>
+   <tr>
+      <td colspan="2">
+      <p>This event is fired when during a lengthy process. The first argument is the name of the task being performed. The second one is a number between 0.0 (not started) and 1.0 (completed).</p>
+      </td>
+   </tr>
+
+   <tr>
+      <th align="left"><a href="CVMWebAPI.js-Reference#error">error</a></th>
+      <td align="left">
+         ( 
+            String <strong>errorMessage</strong>
+         )
+      </td>
+   </tr>
+   <tr>
+      <td colspan="2">
+      <p>This event is fired when an error occurs.</p>
+      </td>
+   </tr>
 </table>
 
 ## Session Methods
