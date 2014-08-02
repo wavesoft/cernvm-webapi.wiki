@@ -15,19 +15,22 @@ Since the testing private key is issued for a local domain, we will have to modi
     127.0.0.1       test.local
 
 To edit this file on windows:
-1. Open notepad with administrator privileges
-2. Open the C:\Windows\System32\drivers\etc\hosts
+
+ 1. Open notepad with administrator privileges
+ 2. Open the C:\Windows\System32\drivers\etc\hosts
 
 Or on Mac OSX / Linux:
-1. Open a terminal
-2. Type sudo nano /etc/hosts
-3. When done, press `CTRL+X`, `Y` and `ENTER` to save
+ 1. Open a terminal
+ 2. Type sudo nano /etc/hosts
+ 3. When done, press `CTRL+X`, `Y` and `ENTER` to save
 
 ## Step 2 - Writing a VMCP Server
 
 The next step will be to write a small server which is going to provide our VMCP replies. The easiest way of getting started is to install the Flask python microframework. In addition we are going to need some cryptographic libraries. Assuming that you have pip installed in your system, use the following to install both of them:
 
     pip install Flask M2Crypto
+
+Hint: For osx might also need to install the `swig` package for M2Crypto.
 
 To test you Flask installation, create a file called vmcp-server.py and paste the following hello world application:
 
