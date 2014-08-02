@@ -11,7 +11,7 @@ The document itself is a JSON file that describes the session information. For e
     "secret": "mg041na39123",
     "vcpus": 1,
     "ram": 512,
-    "version": "1.5",
+    "cernvmVersion": "1.18-2",
     "flags": 8,
     "userData": "[amiconfig]\nplugins=cernvm\n[cernvm]\nusers=user:users;password",
     "signature": "01ba4719c80b6fe911b091a7c05124b64eeece964e09c058ef8f9805daca546b"
@@ -90,16 +90,22 @@ The following VMCP parameters are handled by the plugin:
         <td>The size of the scratch disk (in MB) to allocate for the VM.</td>
     </tr>
     <tr>
-        <th align="right">version</th>
+        <th align="right">cernvmVersion</th>
         <td>string</td>
-        <td>"1.4"</td>
+        <td>"1.17-8"</td>
         <td>The version of CernVM-Micro to use as the base operating system.</td>
+    </tr>
+    <tr>
+        <th align="right">cernvmFlavor</th>
+        <td>string</td>
+        <td>"prod"</td>
+        <td>The flavor of CernVM-Micro to use as the base operating system.</td>
     </tr>
     <tr>
         <th align="right">diskURL</th>
         <td>string</td>
         <td>""</td>
-        <td>A URL from which to download the root disk image for the VM. The image <strong>must</strong> be a gzipped VDI disk image. (If this parameter is specified the *version* will be ignored.).</td>
+        <td>A URL from which to download the root disk image for the VM. The image <strong>must</strong> be a gzipped VDI disk image. (If this parameter is specified the *cernvmVersion*, *cernvmFlavor* will be ignored.).</td>
     </tr>
     <tr>
         <th align="right">diskChecksum</th>
@@ -154,12 +160,6 @@ The following VMCP parameters are handled by the plugin:
         <td>integer</td>
         <td>0</td>
         <td>A bit mask of flags for the idle daemon. Check the <a href="Appendix#daemon-flags">Daemon Flags</a> for the accepted values.</td>
-    </tr>
-    <tr>
-        <th align="right">canOverride</th>
-        <td>string</td>
-        <td>""</td>
-        <td>A comma-separated list of the field names that can be override by the open({}) function in javascript. The possible values are: <em>cpus</em>, <em>ram</em>, <em>disk</em>, <em>flags</em>, <em>disk</em>, <em>diskURL</em>, <em>version</em>.</td>
     </tr>
 
 </table>
