@@ -33,14 +33,15 @@ To test you Flask installation, create a file called vmcp-server.py and paste th
 
 ```python
 from flask import Flask
+from flask import request 
 app = Flask(__name__)
 
 @app.route("/")
 def hello():
-    return "Hello World!"
+    return "This is a VMCP server!"
 
 if __name__ == "__main__":
-    app.run()
+    app.run(debug=True)
 ```
 
 Run the application using `python vmcp-server.py` and open this link in the browser http://test.local:5000/.
@@ -53,6 +54,7 @@ import json
 
 @app.route("/vmcp")
 def vmcp_sign():
+
     # The configuration for our new VM
     config = {
         'name' : 'My first VM',
@@ -62,6 +64,19 @@ def vmcp_sign():
         'cpus' : 1,
         'disk' : 1024
     }
+
     # Return the JSON-Encoded data
-    return json.dumps( signed_data )
+    return json.dumps( config )
 ```
+
+You can now start again your server and make sure that you can access the following URL : http://test.local:5000/vmcp. This is going to be your <em>VMCP Endpoint</em>.
+
+Now that we have our server, we will need to sign our response with our domain key. We are going to use the `sign()` function from the python example as described in the [Calculating VMCP Signature](Calculating-VMCP-Signature#user-content-python-function-using-m2crypto) page.
+
+Let's modify the return function to sign the data first:
+
+```python
+    return json.dumps( sign( config, request.args.get('cvm_salt'), "private.pem" ) )
+```
+
+Our VMCP endpoint is now ready! You can test your setup by starting your server and making sure you don't get any errors when you visit http://test.local:5000/vmcp?cvm_salt=an1s4lt URL.
