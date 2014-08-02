@@ -102,6 +102,12 @@ Let's start with our website. Create a new file `static/demo.html` and start wit
     <head>
         <meta http-equiv="Content-Type" content="text/html; charset=utf-8" />
         <title>CernVM WebAPI Demo</title>
+        <style>
+        body {
+            font-family: Verdana, Tahoma, sans-serif;
+            font-size: 14px;
+        }
+        </style>
     </head>
     <body>
     </body>
@@ -239,3 +245,28 @@ And let's put our handlers:
 The session itself is implemented internally as a finite-state-machine and it can therefore jump from any state to any state. So feel free to click on any button regardless of the state of the Virtual Machine.
 
 ## Step 8 - Interfacing with the running VM
+
+The CernVM WebAPI and the running instance communicates through a designated port called <strong>API Port</strong>. This port is specified in the VMCP configuration and is expected to server an HTTP (or compatible) server.
+
+The application is periodically checking that port inside the VM and when it changes it's availability state, it fires the `apiStateChanged` event. Let's assume in our example that we have a webserver running inside the VM and we want to display a frame with it's serving contents the moment it becomes available.
+
+Let's add an iframe in our HTML document:
+
+```html
+        <br />
+        <iframe id="frame" src="" frameborder="0" style="width: 100%; height: 400px; border: solid 1px #ddd;">
+```
+
+And now let's handle the `apiStateChanged` event:
+
+```javascript
+                // Listen for API port availability
+                session.addEventListener('apiStateChanged', function(isAvailable, url) {
+                    if (isAvailable) {
+                        $("#frame").show();
+                        $("#frame").attr("src", url);
+                    } else {
+                        $("#frame").hide();
+                    }
+                });
+```
