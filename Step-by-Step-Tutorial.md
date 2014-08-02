@@ -81,7 +81,7 @@ Let's modify the return function to sign the data first:
 
 Our VMCP endpoint is now ready! You can test your setup by starting your server and making sure you don't get any errors when you visit http://test.local:5000/vmcp?cvm_salt=an1s4lt URL.
 
-## Step 3 - Interfacing with the plug-in
+## Step 3 - Setting-up our demo website 
 
 Now that we have our VMCP Server we are going to interface with the CernVM WebAPI application. From this point onwards, we are going to create web pages and we can benefit from the fact that we already have a flash server available in our set-up. Flask can serve static files, therefore we can create a directory called `static` next to vmcp-server.py. So far you should have the following directory structure:
 
@@ -91,3 +91,57 @@ Now that we have our VMCP Server we are going to interface with the CernVM WebAP
  +-- static/
 ```
 
+Let's start with our website. Create a new file `static/demo.html` and start with the following minimal template:
+
+```html
+<!DOCTYPE html>
+<html lang="en">
+    <head>
+        <meta http-equiv="Content-Type" content="text/html; charset=utf-8" />
+        <title>CernVM WebAPI Demo</title>
+    </head>
+    <body>
+    </body>
+</html>
+```
+
+The very first and only thing we will have to do is to include the CernVM WebAPI library. This library will take care of most of the heavy-lifting for us.
+
+```html
+        <!-- Include the CernVM WebAPI Library -->
+        <script type="text/javascript" src="http://cernvm.cern.ch/releases/webapi/js/cvmwebapi-2.0.1.js"></script>
+```
+
+We can also add jQuery for making our website a bit more fancy!
+
+```html
+        <!-- Include jQuery for easy DOM manipulation -->
+        <script src="//code.jquery.com/jquery-1.11.0.min.js"></script>
+```
+
+Now we are ready to start the development of our demo page. In the next section we are going to start interfacing with the CernVM WebAPI.
+
+## Step 4 - Interfacing with CernVM WebAPI
+
+There is a lengthy initialisation sequence that must be performed, which might even involve installing the CernVM WebAPI application by the user. Thankfully, the javascript library takes care of all this with a single call to the `.startCVMWebAPI()` function.
+
+The function will fire the callback function specified when this initialisation sequence has been completed successfully. Let's have a look on this. Add the following snippet to your `<head>` section of demo.html:
+
+```html
+        <script type="text/javascript">
+
+        // Initialize CernVM WebAPI & Callback when ready
+        CVM.startCVMWebAPI(function(api) {
+
+            alert('API Ready!');
+
+        });
+
+        </script>
+```
+
+When you visit http://test.local:5000/static/demo.html the library will try to interface with the CernVM WebAPI. If needed you will be prompted to install the application and if everything works out successfully, an alert message will pop-up saying 'API Ready'.
+
+You are now ready to request a session!
+
+## Step 5 - Requesting a session
