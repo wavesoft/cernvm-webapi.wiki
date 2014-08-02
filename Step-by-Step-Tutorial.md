@@ -145,3 +145,15 @@ When you visit http://test.local:5000/static/demo.html the library will try to i
 You are now ready to request a session!
 
 ## Step 5 - Requesting a session
+
+In CernVM WebAPI Terms, a 'session' is a description of Virtual Machine even this refers to a running, paused or a VM that does not exist yet. Sessions are addressed by their <strong>name</strong> and can be protected with a <strong>secret</strong> key.
+
+When a session is created, is 'locked' with it's secret key and cannot be accessed by anyone else without this key. This way if a website launches a VM, another website cannot modify that VM unless it knows the secret key of the first one.
+
+For security purposes, only certified domains can launch VMs in a the user's computer. In order to validate the identify of each domain, a private key is allocated to them. The CernVM WebAPI application will check the domain the website is running in and will ask the designated VMCP endpoint for the configuration information. The response must be signed with the private key of that domain, otherwise the request is considered invalid.
+
+During steps 1 and 2, we created a VMCP server for this purpose. Let's use it now to request a session:
+
+```javascript
+
+```
