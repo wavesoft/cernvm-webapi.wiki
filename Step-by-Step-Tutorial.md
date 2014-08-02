@@ -70,6 +70,8 @@ def vmcp_sign():
     return json.dumps( config )
 ```
 
+You can find more information regarding the syntax of the `config` dict in the [VMCP Reference](VMCP-Reference#configuration-parameters)
+
 You can now start again your server and make sure that you can access the following URL : http://test.local:5000/vmcp. This is going to be your <em>VMCP Endpoint</em>.
 
 Now that we have our server, we will need to sign our response with our domain key. We are going to use the `sign()` function from the python example as described in the [Calculating VMCP Signature](Calculating-VMCP-Signature#user-content-python-function-using-m2crypto) page.
@@ -217,9 +219,23 @@ One of the most useful features you probably want to do with your virtual machin
             <button id="start">Start</button>
             <button id="stop">Stop</button>
             <button id="pause">Pause</button>
+            <button id="hibernate">Hibernate</button>
             <button id="resume">Resume</button>
-            <button id="destroy">Destroy</button>
+            <button id="close">Close</button>
         </div>
 ````
 
 And let's put our handlers:
+
+```javascript
+                $("#start").click(function(e){ session.start(); });
+                $("#stop").click(function(e){ session.stop(); });
+                $("#pause").click(function(e){ session.pause(); });
+                $("#hibernate").click(function(e){ session.hibernate(); });
+                $("#resume").click(function(e){ session.resume(); });
+                $("#close").click(function(e){ session.close(); });
+```
+
+The session itself is implemented internally as a finite-state-machine and it can therefore jump from any state to any state. So feel free to click on any button regardless of the state of the Virtual Machine.
+
+## Step 8 - Interfacing with the running VM
