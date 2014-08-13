@@ -48,9 +48,9 @@ The following VMCP parameters are handled by the plugin:
 
 <table>
     <tr>
-        <th>Parameter</th>
-        <th>Type</th>
-        <th>Default</th>
+        <th width="200">Parameter</th>
+        <th width="100">Type</th>
+        <th width="200">Default</th>
         <th>Description</th>
     </tr>
     <tr>
