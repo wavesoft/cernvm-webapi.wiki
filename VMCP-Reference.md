@@ -50,7 +50,7 @@ The following VMCP parameters are handled by the plugin:
     <tr>
         <th width="150">Parameter</th>
         <th width="100">Type</th>
-        <th width="100">Default</th>
+        <th width="120">Default</th>
         <th>Description</th>
     </tr>
     <tr>
