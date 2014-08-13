@@ -78,9 +78,9 @@ The following table contains the recognized bit flags for the property <em>flags
 
 <table>
   <tr>
-  	<th>Bit</th>
-  	<th>Hex value</th>
-  	<th>Name</th>
+  	<th width="20">Bit</th>
+  	<th width="50">Hex value</th>
+  	<th width="100">Name</th>
   	<th>Description</th>
   </tr>
   <tr>
