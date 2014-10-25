@@ -118,4 +118,76 @@ And now we can register these event handlers both on the plugin and session inst
 
 ## Step 14 - Listening for API port state
 
-One of the important features of the 
+The *CernVM WebAPI* is not only reponsible for starting-up and controlling a Virtual Machine instance, but it's also the broker that enables interaction between the browser and the applications inside the guest.
+
+Such interactions are performed through an HTTP channel called *API Endpoint*. By default that's the default webserver listening on port 80 inside the Virtual Machine, but this can be configured by the VMCP response.
+
+The extension is constantly monitoring the status of the *API Endpoint* and when it changes state it fires the `apiStateChanged` event. 
+
+Let's make a simple listener of such event that just show the status to the user. We are starting with some additional HTML elements:
+
+```html
+        <strong>Session state:</strong> <span id="lbl-status">Not started</span>
+    </p>
+
+    <!-- An additional label to show the API Status -->
+    <p>
+        <strong>API state:</strong> <a href="#" id="lbl-api-status">Not available</a>
+    </p>
+
+
+    <p>
+        <button id="btn-start" class="btn btn-success">Start</button>
+```
+
+We then handle the `apiStateChanged` event from the session:
+
+```javascript
+        // Listen for API state changed events
+        session.addEventListener('apiStateChanged', function(newState, apiURL) {
+            if (newState) {
+                $("#lbl-api-status").text(apiURL);
+                $("#lbl-api-status").attr('href', apiURL);
+            } else {
+                $("#lbl-api-status").text("Not available");
+                $("#lbl-api-status").attr('href', "#");
+            }
+        });
+```
+
+Refresh your browser and wait a couple of minutes until your VM is fully booted. The moment the webserver is started the 'API state' will point to a URL through which you can access the webserver inside the VM.
+
+## Step 15 - Overriding VMCP parameters
+
+Some times it might be desirable to configure some of the Virtual Machine parameters specified by the VMCP, after the user has already created the session. By default such modificataions are prohibited since they violate the security restrictions enforced by the VMCP approach. However its possible to define in your VMCP response a list of parameters that the user is allowed to modify.
+
+In our example, open the `setup.py` created in the third chapter of this tutorial and add a parameter `canOverride` the `MACHINE_CONFIG` like so:
+
+```python
+# Machine configuration
+MACHINE_CONFIG = {
+    'name' : 'My first VM',
+    'secret' : 'pr0t3ct_this',
+    'userData' : "[amiconfig]\nplugins=cernvm\n[cernvm]\ncontextualization_key=0c41ec2627604bc09457de39e190c24c\n",
+    'ram' : 128,
+    'cpus' : 1,
+    'disk' : 1024,
+    'flags': 0x31,
+    'canOverride': 'ram,cpus'
+}
+```
+
+This parameter contains a comma-separated list of keys the user can modify by the `.start()` function.
+
+## Homework
+
+As a simple excercise try to:
+ * Add two sliders to the interface (one for the RAM and one for the number of CPUs your VM should have)
+ * Rewrite the start function call like this:
+
+```python
+    session.start({
+        'ram': ... ,
+        'cpus': ...
+    })
+```

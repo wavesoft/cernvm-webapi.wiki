@@ -34,7 +34,7 @@ Let's prepare a dictionary with the configuration of our new VM:
 MACHINE_CONFIG = {
     'name' : 'My first VM',
     'secret' : 'pr0t3ct_this',
-    'userData' : "[amiconfig]\nplugins=cernvm\n[cernvm]\nusers=user:users:user\n",
+    'userData' : "[amiconfig]\nplugins=cernvm\n[cernvm]\ncontextualization_key=0c41ec2627604bc09457de39e190c24c\n",
     'ram' : 128,
     'cpus' : 1,
     'disk' : 1024,

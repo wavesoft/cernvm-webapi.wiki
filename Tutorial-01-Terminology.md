@@ -1,7 +1,7 @@
 
 *CernVM WebAPI* provides an abstraction for interfacing with Virtual Machines trough javascript. In order to accomondate the asynchronous and insecure nature of web technology a various solutions were developed. In this tutorial we are going to exlpain these solutions and some of the terms that you are going to see throughout this tutorial.
 
-## 'Session'
+## Session
 
 A *session* is almost equivalent to a Virtual Machine. However oppening a session doesn't mean that you start a Virtual Machine. We could say that **a session is the description of a virtual machine and the channel to control it's instance**. 
 
@@ -32,6 +32,3 @@ For more information regarding the available configuration options have a look o
 It's importat to note that the domain key is refering to **the domain where the extension is launched from** and NOT where the VMCP endpoint is hosted at.
 
 This means that if you are on `www.mydomain.com` and you are fetching the VMCP information from `http://vmcp.mydomain.com/machine/1442` you should get a private key for the domain `www.mydomain.com` and **NOT** for the domain `vmcp.mydomain.com`.
-
-
-
