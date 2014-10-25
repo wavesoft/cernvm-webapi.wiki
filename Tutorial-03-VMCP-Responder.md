@@ -1,6 +1,6 @@
 In this tutorual we are going to set-up a **VM Configuration Point (VMCP)** server. This is a server the *CernVM WebAPI* extension is going to contact in order to obtain the details about the Virtual Machine you are about to launch.
 
-## Step 1 - Boilerplate
+## Step 5 - Boilerplate
 
 For the very first step we are going to need a webserver. The `flask` python mcroframework is the best for this case because with a few lines of code we can have a fully functional web server.
 
@@ -23,7 +23,7 @@ Save it and run it using `python server.py`. Open a web browser and visit http:/
 
 Congratulations! Your webserver is running!
 
-## Step 2 - Routing a VMCP response
+## Step 6 - Routing a VMCP response
 
 A **Virtual Machine Configuration** is a JSON-encoded set of key/value parameters that define the characteristics of the Virtual Machine to be created. Such characteristics include the instance name, the operating system, the ammount of ram to allocate, the ammount of disk to allocate etc.
 
@@ -83,7 +83,7 @@ if __name__ == "__main__":
     app.run(debug=True)
 ```
 
-## Step 3 - Signing the response
+## Step 7 - Signing the response
 
 In order to form a proper VMCP response you will need to sign the response with your domain's private key. The tutorial files already contain a library for this purpose and a private key for the `test.local` domain, so let's use it!
 
