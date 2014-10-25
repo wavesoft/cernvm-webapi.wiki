@@ -1,6 +1,6 @@
 In this tutorual we are going to set-up a **VM Configuration Point (VMCP)** server. This is a server the *CernVM WebAPI* extension is going to contact in order to obtain the details about the Virtual Machine you are about to launch.
 
-## Step 1 - Create Webserver
+## Step 1 - Boilerplate
 
 For the very first step we are going to need a webserver. The `flask` python mcroframework is the best for this case because with a few lines of code we can have a fully functional web server.
 
@@ -19,7 +19,9 @@ if __name__ == "__main__":
     app.run(debug=True)
 ````
 
-Save it and run it using `python server.py`. Open a web browser and visit http://test.local:5000/. Congratulations! Your webserver is running!
+Save it and run it using `python server.py`. Open a web browser and visit http://test.local:5000/. 
+
+Congratulations! Your webserver is running!
 
 ## Step 2 - Routing a VMCP response
 
@@ -105,7 +107,7 @@ Now, if you try and visit http://test.local:5000/vmcp you are going get an excep
 
 The `cvm_salt` is a random string which takes part to the signing process and is used to prevent replay attacks.
 
-If you want to test your set-up, just pass a random cvm_salt parameter: http://test.local/vmcp?cvm_salt=random
+If you want to test your set-up, just pass a random cvm_salt parameter: http://test.local:5000/vmcp?cvm_salt=random
 
 Your code so far should look like this:
 
