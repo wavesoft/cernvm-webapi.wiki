@@ -8,7 +8,7 @@ It then provides a simple interface to start/stop the VM and access it's configu
 
 If you are connecting your infrastructure with the plugin you might be interested into reading the following resources:
 
-* You can start checking the [Introduction Tutorial](Tutorial-Introduction)
+* You can start checking the [Introduction Tutorial](Tutorial-Intro)
 
 ## Resources for library users
 
