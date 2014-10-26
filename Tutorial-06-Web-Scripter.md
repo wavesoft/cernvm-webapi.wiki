@@ -1,4 +1,3 @@
-
 In this chapter you are going to apply what you learned on the previous ones and build your own browser-based python scripting interface.
 
 ## Components for your assistance
@@ -44,6 +43,8 @@ function run_script(script, callback, interpreter, timeout) {
     });
 }
 ```
+
+The first parameter to the callback function is an object with the parsed JSON response.
 
 ## Todo checklist
 
