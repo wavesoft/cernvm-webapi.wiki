@@ -34,7 +34,7 @@ function(plugin) {
 }
 ```
 
-This function will either resume a previous instance of the given session or create a new one. In both cases, the configuration obtained from the VMCP endpoint. You can check the [[VMCP Reference]] for more details on this topic.
+This function will either resume a previous instance of the given session or create a new one. In both cases, the configuration is obtained from the VMCP endpoint. You can check the [[VMCP Reference]] for more details on this topic.
 
 # API Overview
 
