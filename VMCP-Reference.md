@@ -10,7 +10,7 @@ The document itself is a JSON file that describes the session information. For e
     "name": "MyAwesomeVM",
     "secret": "mg041na39123",
     "vcpus": 1,
-    "ram": 512,
+    "memory": 512,
     "cernvmVersion": "1.18-2",
     "flags": 8,
     "userData": "[amiconfig]\nplugins=cernvm\n[cernvm]\nusers=user:users;password",
@@ -78,7 +78,7 @@ The following VMCP parameters are handled by the plugin:
         <td>The number of virtual CPUs to allocate to the new VM.</td>
     </tr>
     <tr>
-        <th align="right">ram</th>
+        <th align="right">memory</th>
         <td>integer</td>
         <td>256</td>
         <td>The ammount of RAM (in MB) to allocate for the VM.</td>
