@@ -5,7 +5,7 @@ The application stores all it's files in an application folder in the user's hom
 The application folder is located in different locations based on your operating system.
 
  * On Windows: `%APPDATA%/CernVM/WebAPI`
- * On Mac OSX: `$HOME/Library/Application Support/CernVM`
+ * On Mac OSX: `$HOME/Library/Application Support/CernVM/WebAPI`
  * On Linux: `$HOME/cernvm/WebAPI`
 
 ## Description on the subfolder structure
