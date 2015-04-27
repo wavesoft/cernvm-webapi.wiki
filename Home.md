@@ -8,7 +8,8 @@ It then provides a simple interface to start/stop the VM and access it's configu
 
 If you are connecting your infrastructure with the plugin you might be interested into reading the following resources:
 
-* You can start checking the [Introduction Tutorial](Tutorial-Intro)
+* You can start by following the [Introduction Tutorial](Tutorial-Intro)
+* If you want to whitelist your domain follow the [Whitelist Request](Whitelist-Request)
 
 ## Resources for library users
 
