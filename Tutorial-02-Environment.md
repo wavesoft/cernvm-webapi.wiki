@@ -3,7 +3,7 @@ For this tutorial we are going to use Python for creating a webserver, so before
 
 ## Step 1 - Virtualenv
 
-The very first thing to do is to install `virualenv` if you don't already have.This is a really useful utility for creating sandboxed python installations. 
+The very first thing to do is to install `virtualenv` if you don't already have.This is a really useful utility for creating sandboxed python installations. 
 
     sudo pip install virtualenv
 
