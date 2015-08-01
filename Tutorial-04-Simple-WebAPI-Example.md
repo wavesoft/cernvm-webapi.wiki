@@ -20,7 +20,7 @@ Create a new folder named `static` next to the `server.py` file created in the p
         }
         </style>
         <script type="text/javascript" src="//code.jquery.com/jquery-1.11.0.min.js"></script>
-        <script type="text/javascript" src="//cernvm.cern.ch/releases/webapi/js/cvmwebapi-2.0.8.js"></script>
+        <script type="text/javascript" src="//cernvm.cern.ch/releases/webapi/js/cvmwebapi-latest.js"></script>
         <script type="text/javascript">
         $(function() {
 
