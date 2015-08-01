@@ -4,7 +4,7 @@ Now that we have the VMCP endpoint ready for use we can start working on the HTM
 
 We are going to start with a very basic HTML page with two buttons and a label. (We are also going to use bootstrap to make it look pretty - yeyy!)
 
-Create a new folder named `static` next to the `server.py` file created in the previous tutorial. Then copy the following boilerplace code and paste it on a new file named `index.html` inside the `static` folder:
+Create a new folder named `static` next to the `server.py` file created in the previous tutorial. Then copy the following boilerplate code and paste it on a new file named `index.html` inside the `static` folder:
 
 ```html
 <!DOCTYPE html>
