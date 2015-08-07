@@ -138,6 +138,12 @@ The following VMCP parameters are handled by the plugin:
         <td>The default execution cap for the VM.</td>
     </tr>
     <tr>
+        <th align="right">canOverride</th>
+        <td>string</td>
+        <td>""</td>
+        <td>A comma-separated list of VMCP parameters that are allowed to be overridden by javascript.</td>
+    </tr>
+    <tr>
         <th align="right">daemonControlled</th>
         <td>boolean</td>
         <td>false</td>
