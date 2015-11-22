@@ -16,7 +16,9 @@ As mentioned before, the easiest trick is to compile the configuration of your V
 
 ### Step 1 - Compile the VMCP Configuration
 
-Let's say that the user is in your website `https://website.com/repository` and picks to start a particular VM. You can use your session information (ex. current user's name, preferences etc.) and his/her choice to compile the specifications of the VM you want to serve as a VMCP object:
+Let's say that the user is in your website `https://website.com/repository` and picks to start a particular VM. Since we are using SSL, we cannot use WebAPI, but we can still open a pop-up window under `http:`. Therefore we are focusing on creating a secure mechanism to deliver the required information from the `https:` version of the website to the `http:` version of the website.
+
+Therefore, upon the start request, we can use the session information (ex. current user's name, preferences etc.) and the user's choice to compile the specifications of the VM we want to serve as a VMCP object:
 
 ```javascript
 {
@@ -101,7 +103,16 @@ We are passing the VM ID from the GET parameter as a first argument to the javas
         <script type="text/javascript">launchMachine('{{vmcp}}');</script>
 ```
 
-### Step 4 - Launching 
+### Step 4 - Coming back to HTTPS
+
+Now that we have all of our components in place, we can create a pop-up window to handle user's request in the following steps:
+
+1. When clicking `Start`, open a pop-up window, pointing to an https 'bootstrap' url.
+2. Compile the VMCP data seen in Step 1.
+3. Redirect to the HTTP URL of Step 3.
+4. Upon successful launch, close the pop-up window.
+
+[You can see in CernVM Online](https://github.com/cernvm/cernvm-online/blob/master/src/cvmo/dashboard/static/dashboard/js/dashboard.js#L11) how we are opening the bootstrap URL.
 
 ### Example
 
