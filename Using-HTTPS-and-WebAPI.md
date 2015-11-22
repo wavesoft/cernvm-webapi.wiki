@@ -112,7 +112,7 @@ Now that we have all of our components in place, we can create a pop-up window t
 3. Redirect to the HTTP URL of Step 3.
 4. Upon successful launch, close the pop-up window.
 
-[You can see in CernVM Online](https://github.com/cernvm/cernvm-online/blob/master/src/cvmo/dashboard/static/dashboard/js/dashboard.js#L11) how we are opening the bootstrap URL.
+[You can see in CernVM Online](https://github.com/cernvm/cernvm-online/blob/master/src/cvmo/dashboard/static/dashboard/js/dashboard.js#L11) how we are opening the bootstrap URL. Be aware that you need to allocate enough space for the in-page pop-up windows to be visible. 700x500 pixels is a good size.
 
 ### Example
 
