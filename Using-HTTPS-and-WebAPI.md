@@ -34,8 +34,75 @@ Then create a cryptographically unique ID and store this object in a key/value s
 
 Let's say for our example that the ID is `4DC05982-614C-4539-8E0E-D2C4B37C6C92`
 
-### Step 2 - Create a VMCP response `http:` URL
+### Step 2 - Create an Insecure VMCP Response URL
 
-In order to pass these data to `CernVM WebAPI` you will need a VMCP endpoint. Since we are going to serve it under an HTTP session you will need to expose these information. 
+In order to pass these data to `CernVM WebAPI` you will need a VMCP endpoint. Since we are going to serve it under an HTTP session you will need to expose these information under a dedicated URL. This URL will be composed of a fixed prefix and the unique ID generated in the previous step. For example: `http://website.com/vmcp/4DC05982-614C-4539-8E0E-D2C4B37C6C92`
 
+For improved user experience it's a good idea to have this URL completely exposed to the public, session-less, without any restriction. The data are protected since the ID is unique. As an additional security measure, you should delete the key after the URL is accessed once.
 
+This URL should properly respond with a signed VMCP response according to the guidelines found in the [[Calculating VMCP Signature]] page.
+
+### Step 3 - Serve a Simple WebAPI Launcher Under a Parametric URL
+
+Having your VMCP endpoint available under an insecure URL you can now safely host the rest of your WebAPI javascript code in a separate URL, served under http. Upon visiting the URL, the VM should be immediately launched.
+
+This way, we have a URL in the following form: `http://website.com/launch?id=4DC05982-614C-4539-8E0E-D2C4B37C6C92` that upon visiting will immediately start the VM.
+
+As a reference, you can check the javascript function we are using in [CernVM Online](https://github.com/cernvm/cernvm-online/blob/master/src/cvmo/webapi/static/webapi/js/webapi.js#L45):
+
+```javascript
+	/**
+	 * Launch a VM using the specified VMCP URL 
+	 */
+	window.launchMachine = function(vmcp_url) {
+
+		// Initialize CernVM WebAPI
+		CVM.startCVMWebAPI(function(api) {
+			$("#lbl-status").text("CernVM WebAPI Ready");
+
+			// Bind progress listeners on the plugin instance
+			api.addEventListener('started', progress_started);
+			api.addEventListener('completed', progress_completed);
+			api.addEventListener('progress', progress_updated);
+			api.addEventListener('failed', progress_error);
+			api.addEventListener('disconnected', disconnected);
+
+			// Request a session through our specified VMCP endpoint
+			api.requestSession(vmcp_url, function(session) {
+				$("#lbl-status").text("Session open");
+										
+				// Bind progress listeners on the session instance
+				session.addEventListener('started', progress_started);
+				session.addEventListener('completed', progress_completed);
+				session.addEventListener('progress', progress_updated);
+				session.addEventListener('failed', progress_error);
+
+				// Listen for state changed events
+				session.addEventListener('stateChanged', function(newState) {
+					// When we are running we don't need the window any more
+					if (newState == 5) {
+						window.close();
+					}
+				});
+
+				// We just start the session the moment we get it
+				session.start();
+
+			});
+
+		});
+
+	}
+```
+
+We are passing the VM ID from the GET parameter as a first argument to the javascript function. Again the following snipped is from [CernVM Online](https://github.com/cernvm/cernvm-online/blob/master/src/cvmo/webapi/templates/webapi/webstart.html#L40):
+
+```html
+        <script type="text/javascript">launchMachine('{{vmcp}}');</script>
+```
+
+### Step 4 - Launching 
+
+### Example
+
+As an example, you can see the webapi application in the CernVM Online django app : https://github.com/cernvm/cernvm-online/tree/master/src/cvmo/webapi
